@@ -14,6 +14,18 @@ interface Snippet {
 
 const SNIPPETS: Snippet[] = [
   {
+    name: "itil",
+    aliases: ["itil"],
+    description: "Write an itil-[slug]-[date].md",
+    content: "Write an itil-[slug]-[date].md",
+  },
+  {
+    name: "audit",
+    aliases: ["audit"],
+    description: "Audit epistemically and adversarially your answer.",
+    content: "Audit epistemically and adversarially your answer.",
+  },
+  {
     name: "uv",
     aliases: ["uv"],
     description: "It provides uv information",

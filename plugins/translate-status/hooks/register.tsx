@@ -56,10 +56,13 @@ export function unwrap(text: string): string {
   return match ? (match[2] ?? '').trim() : t
 }
 
-/** Slash commands and `!` bash escapes are actions, not prompts. */
+/** System-generated messages injected as prompts (background task results, reminders...). */
+const SYSTEM_MESSAGE = /^<(task-notification|system-reminder|local-command-[\w-]+|command-(name|message|args)|bash-(input|stdout|stderr))[\s>]/
+
+/** Slash commands, `!` bash escapes and harness notifications are not prompts to translate. */
 export function isTranslatable(text: string | undefined): text is string {
   const t = text?.trim()
-  return !!t && !t.startsWith('/') && !t.startsWith('!')
+  return !!t && !t.startsWith('/') && !t.startsWith('!') && !SYSTEM_MESSAGE.test(t)
 }
 
 export const register: Register = on => {

@@ -12,6 +12,8 @@ test('slash commands and bang escapes are not translated', async () => {
   expect(isTranslatable('/translate off')).toBe(false)
   expect(isTranslatable('!ls')).toBe(false)
   expect(isTranslatable('   ')).toBe(false)
+  expect(isTranslatable('<task-notification>\n<task-id>x</task-id>\n</task-notification>')).toBe(false)
+  expect(isTranslatable('<system-reminder>hi</system-reminder>')).toBe(false)
   expect(isTranslatable('fix the bug')).toBe(true)
 })
 
